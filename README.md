@@ -1,63 +1,35 @@
-# Мебель на заказ в Арамиле
+# Custom Furniture in Aramil
 
-Одностраничный адаптивный лендинг мебельной мастерской, свёрстанный на чистом HTML, CSS и JavaScript без использования сборщика.
+A single-page responsive landing page for a furniture workshop, built with vanilla
+HTML, CSS, and JavaScript without any bundler.
 
-**Рабочее демо:** https://dunkal.github.io/mebel-na-zakaz-v-aramile/
+**Live demo:** https://dunkal.github.io/mebel-na-zakaz-v-aramile/
 
-## Скриншоты
+## Screenshots
 
-![Главная страница](screenshot.png)
+![Home page](screenshot.png)
 
-## Архитектура
+## Architecture
 
 ```text
 .
-├── index.html          # разметка лендинга: header, intro-слайдер, секции, footer
+├── index.html          # landing page markup: header, intro slider, sections, footer
 ├── css/
-│   ├── style.css       # исходные стили: normalize.css + BEM-компоненты
-│   └── style.min.css   # минифицированная версия (подключается в index.html)
+│   ├── style.css       # source styles: normalize.css + BEM components
+│   └── style.min.css   # minified version (linked in index.html)
 ├── js/
-│   ├── script.js       # Swiper 6.3.3 + кастомная логика
-│   └── script.min.js   # минифицированная версия (подключается в index.html)
-├── fonts/              # шрифты Alice и Gilroy (woff / woff2)
-├── img/                # изображения (jpg + webp), svg-иконки соцсетей, логотип
-├── screenshot.png      # полноэкранный скриншот страницы
+│   ├── script.js       # Swiper 6.3.3 + custom logic
+│   └── script.min.js   # minified version (linked in index.html)
+├── fonts/              # Alice and Gilroy fonts (woff / woff2)
+├── img/                # images (jpg + webp), social media SVG icons, logo
+├── screenshot.png      # full-page screenshot
 └── README.md
 ```
 
-### Структура страницы
+## Technologies
 
-1. **Header** — логотип, навигация, телефон, кнопка «Заказать звонок», бургер-меню.
-2. **Intro** — слайдер Swiper с автопрокруткой и пагинацией.
-3. **Наша продукция** — изображение и описание с кнопкой перехода в каталог.
-4. **Как мы работаем** — описание этапов работы.
-5. **Материалы и комплектующие** — описание материалов.
-6. **Остались вопросы?** — блок с призывом получить консультацию.
-7. **Footer** — контакты, соцсети, навигация, копирайт.
-
-### Как это работает
-
-- Страница статическая, сборка не требуется: `index.html` подключает `css/style.min.css` и `js/script.min.js`.
-- На `DOMContentLoaded` скрипт определяет поддержку WebP (добавляет класс `webp` или `no-webp` на `body`) и инициализирует:
-  - слайдер Swiper (`.swiper-intro`) с автопрокруткой, зацикливанием и кликабельной пагинацией;
-  - бургер-меню (`#navToggle`), переключающее классы `header-nav--top`, `burger--actively` и `ov-hidden` у `body`.
-- Изображения подключены через `<picture>` с WebP и JPEG-fallback.
-
-## Технологии
-
-- **HTML5** — семантическая разметка, `<picture>` с WebP/JPEG-fallback
-- **CSS3** — Flexbox, методология БЭМ, `normalize.css` 8.0.1
-- **JavaScript** — ванильный JS, Swiper 6.3.3
-- **Шрифты** — Alice и Gilroy, подключены локально из `fonts/` (woff / woff2)
-- **Оптимизация** — минификация CSS и JS
-- **Хостинг** — GitHub Pages
-
-## Запуск локально
-
-Скачайте репозиторий и откройте `index.html` в браузере. Альтернативно можно запустить локальный сервер из корня проекта:
-
-```bash
-python -m http.server 8000
-```
-
-После этого страница будет доступна по адресу http://localhost:8000.
+- **HTML5** — semantic markup, `<picture>` with WebP/JPEG fallback
+- **CSS3** — Flexbox, BEM methodology, `normalize.css` 8.0.1
+- **JavaScript** — vanilla JS, Swiper 6.3.3
+- **Fonts** — Alice and Gilroy, self-hosted from `fonts/` (woff / woff2)
+- **Optimization** — CSS and JS minification
